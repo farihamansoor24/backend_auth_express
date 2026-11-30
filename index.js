@@ -8,7 +8,15 @@ dotenv.config();
 const app = express();
 connectDB();
 app.use(express.json());
-app.use(cors());
+app.use(
+  cors({
+    origin: [
+      "http://localhost:5173",
+      "https://frontend-auth-react.vercel.app",
+    ],
+    credentials: true,
+  })
+);
 app.use(express.urlencoded({ extended: true }));
 // app.set("view engine", "ejs");
 // Routes
@@ -20,4 +28,8 @@ const PORT = process.env.PORT || 5000;
         console.log(`Server is running on port ${PORT}`);
     })
  }
+
+ app.get("/api/test", (req, res) => {
+  res.status(200).json({ ok: true });
+});
  export default app;
